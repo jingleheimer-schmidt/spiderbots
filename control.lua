@@ -727,15 +727,15 @@ local function find_nearby_cliff_to_deconstruct(spiderbot_data)
         storage.cliffs_to_be_exploded = storage.cliffs_to_be_exploded or {}
         if not storage.cliffs_to_be_exploded[position_key] then
             local data = storage.spiderbots[spiderbot_data.player_index][spiderbot_data.spiderbot_id]
-            local neighbors = cliff.neighbours or {} --[[@as table<defines.direction, LuaEntity> ]]
+            local neighbors = cliff.neighbors or {} --[[@as table<defines.direction, LuaEntity> ]]
             local neighbor_count = table_size(neighbors)
             if neighbor_count == 1 then
                 for direction, neighbor in pairs(neighbors) do
-                    local has_more_than_one_neighbor = neighbor.neighbours and table_size(neighbor.neighbours) > 1
+                    local has_more_than_one_neighbor = neighbor.neighbors and table_size(neighbor.neighbors) > 1
                     local neighbor_position_key = get_cliff_position_key(neighbor)
                     local not_registered = not storage.cliffs_to_be_exploded[neighbor_position_key]
                     if has_more_than_one_neighbor and not_registered and neighbor.to_be_deconstructed() then
-                        neighbors = neighbor.neighbours --[[@as table<defines.direction, LuaEntity> ]]
+                        neighbors = neighbor.neighbors --[[@as table<defines.direction, LuaEntity> ]]
                         cliff = neighbor
                         position_key = neighbor_position_key
                         break
@@ -1888,15 +1888,15 @@ local function on_tick(event)
                     local cliff_position_key = get_cliff_position_key(entity)
                     storage.cliffs_to_be_exploded = storage.cliffs_to_be_exploded or {}
                     if storage.cliffs_to_be_exploded[cliff_position_key] then goto next_entity end
-                    local neighbors = entity.neighbours or {} --[[@as table<defines.direction, LuaEntity> ]]
+                    local neighbors = entity.neighbors or {} --[[@as table<defines.direction, LuaEntity> ]]
                     local neighbor_count = table_size(neighbors)
                     if neighbor_count == 1 then
                         for direction, neighbor in pairs(neighbors) do
-                            local has_more_than_one_neighbor = neighbor.neighbours and table_size(neighbor.neighbours) > 1
+                            local has_more_than_one_neighbor = neighbor.neighbors and table_size(neighbor.neighbors) > 1
                             local neighbor_position_key = get_cliff_position_key(neighbor)
                             local not_registered = not storage.cliffs_to_be_exploded[neighbor_position_key]
                             if has_more_than_one_neighbor and not_registered and neighbor.to_be_deconstructed() then
-                                neighbors = neighbor.neighbours --[[@as table<defines.direction, LuaEntity> ]]
+                                neighbors = neighbor.neighbors --[[@as table<defines.direction, LuaEntity> ]]
                                 entity = neighbor
                                 cliff_position_key = neighbor_position_key
                                 break

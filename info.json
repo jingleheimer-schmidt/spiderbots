@@ -12,7 +12,7 @@
 		"(?) micro-machines",
 		"(?) tiny-assemblers"
 	],
-	"factorio_version": "2.0",
+	"factorio_version": "2.1",
 	"package": {
 		"readme": "README.md",
 		"sync_portal_details": true,

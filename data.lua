@@ -304,7 +304,7 @@ local spiderbot_technology = {
     prerequisites = { "electronics" },
     research_trigger = {
         type = "mine-entity",
-        entity = "fish",
+        entities = { "fish" },
     }
 }
 data:extend({ spiderbot_technology })
